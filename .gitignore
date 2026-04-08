@@ -1,0 +1,17 @@
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+~$*.doc
+~$*.docx
+
+project.private.config.json
+
+**/node_modules/
+**/.vite/
+**/dist/
+**/build/
+**/coverage/
+
+tools/node-v*-win-x64/

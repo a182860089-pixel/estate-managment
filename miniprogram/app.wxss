@@ -1,0 +1,42 @@
+page {
+  background: #f3f6fb;
+  color: #1f2d3d;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+image {
+  display: block;
+}
+
+view,
+text,
+button,
+input,
+textarea,
+scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+}
+
+.page-root {
+  min-height: 100vh;
+}
+
+.page-scroll {
+  height: 100vh;
+}
+
+.page-shell-with-nav {
+  padding-bottom: calc(232rpx + env(safe-area-inset-bottom));
+}
+
+.home-shell.page-shell-with-nav,
+.bill-shell.page-shell-with-nav,
+.repair-shell.page-shell-with-nav,
+.community-shell.page-shell-with-nav,
+.profile-shell.page-shell-with-nav {
+  padding-bottom: calc(268rpx + env(safe-area-inset-bottom));
+}

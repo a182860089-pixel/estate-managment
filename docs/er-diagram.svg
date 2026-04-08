@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1600" viewBox="0 0 2200 1600">
+  <defs>
+    <style>
+      .title { font: 700 26px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #16324f; }
+      .subtitle { font: 400 14px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #5f7388; }
+      .table-title { font: 700 18px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #12314d; }
+      .table-text { font: 400 13px 'Consolas', 'Microsoft YaHei', monospace; fill: #2d4358; }
+      .key { font: 700 13px 'Consolas', 'Microsoft YaHei', monospace; fill: #0d5c63; }
+      .note { font: 400 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #6b7f92; }
+      .card { fill: #ffffff; stroke: #9db1c5; stroke-width: 1.6; rx: 18; ry: 18; }
+      .head-blue { fill: #e8f2ff; }
+      .head-green { fill: #e8f8f1; }
+      .head-orange { fill: #fff3e5; }
+      .head-violet { fill: #f2eaff; }
+      .line { stroke: #496b8a; stroke-width: 2.2; fill: none; }
+      .line-soft { stroke: #7c8da0; stroke-width: 2; fill: none; stroke-dasharray: 7 6; }
+      .label { font: 700 14px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #294863; }
+      .crow { stroke: #496b8a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .logic { font: 700 13px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #865d00; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="2200" height="1600" fill="#ffffff"/>
+  <text x="80" y="70" class="title">智慧社区物业综合管理平台 ER 图</text>
+  <text x="80" y="102" class="subtitle">白底论文版，依据当前项目 schema.sql 与系统实现关系整理</text>
+
+  <!-- community_user -->
+  <rect x="70" y="160" width="360" height="330" class="card"/>
+  <rect x="70" y="160" width="360" height="52" class="head-blue card"/>
+  <text x="95" y="193" class="table-title">community_user</text>
+  <text x="95" y="235" class="key">PK id</text>
+  <text x="95" y="260" class="table-text">username (UNIQUE)</text>
+  <text x="95" y="285" class="table-text">password</text>
+  <text x="95" y="310" class="table-text">display_name</text>
+  <text x="95" y="335" class="table-text">phone</text>
+  <text x="95" y="360" class="table-text">role</text>
+  <text x="95" y="385" class="table-text">approval_status</text>
+  <text x="95" y="410" class="table-text">linked_property_code</text>
+  <text x="95" y="435" class="table-text">department</text>
+  <text x="95" y="460" class="table-text">created_at / updated_at</text>
+
+  <!-- property_unit -->
+  <rect x="520" y="120" width="390" height="340" class="card"/>
+  <rect x="520" y="120" width="390" height="52" class="head-green card"/>
+  <text x="545" y="153" class="table-title">property_unit</text>
+  <text x="545" y="195" class="key">PK id</text>
+  <text x="545" y="220" class="key">UK property_code</text>
+  <text x="545" y="245" class="table-text">building_name</text>
+  <text x="545" y="270" class="table-text">unit_no</text>
+  <text x="545" y="295" class="table-text">room_no</text>
+  <text x="545" y="320" class="table-text">area</text>
+  <text x="545" y="345" class="table-text">owner_name</text>
+  <text x="545" y="370" class="table-text">owner_phone</text>
+  <text x="545" y="395" class="table-text">status</text>
+  <text x="545" y="420" class="table-text">created_at / updated_at</text>
+
+  <!-- resident_profile -->
+  <rect x="1010" y="70" width="380" height="330" class="card"/>
+  <rect x="1010" y="70" width="380" height="52" class="head-blue card"/>
+  <text x="1035" y="103" class="table-title">resident_profile</text>
+  <text x="1035" y="145" class="key">PK id</text>
+  <text x="1035" y="170" class="table-text">property_code</text>
+  <text x="1035" y="195" class="table-text">resident_name</text>
+  <text x="1035" y="220" class="table-text">phone</text>
+  <text x="1035" y="245" class="table-text">resident_type</text>
+  <text x="1035" y="270" class="table-text">move_in_date</text>
+  <text x="1035" y="295" class="table-text">move_out_date</text>
+  <text x="1035" y="320" class="table-text">emergency_contact</text>
+  <text x="1035" y="345" class="table-text">emergency_phone</text>
+  <text x="1035" y="370" class="table-text">created_at / updated_at</text>
+
+  <!-- bill -->
+  <rect x="1010" y="500" width="380" height="320" class="card"/>
+  <rect x="1010" y="500" width="380" height="52" class="head-orange card"/>
+  <text x="1035" y="533" class="table-title">bill</text>
+  <text x="1035" y="575" class="key">PK id</text>
+  <text x="1035" y="600" class="key">UK bill_no</text>
+  <text x="1035" y="625" class="table-text">property_code</text>
+  <text x="1035" y="650" class="table-text">payer_name</text>
+  <text x="1035" y="675" class="table-text">category</text>
+  <text x="1035" y="700" class="table-text">amount</text>
+  <text x="1035" y="725" class="table-text">due_date</text>
+  <text x="1035" y="750" class="table-text">status / payment_channel</text>
+  <text x="1035" y="775" class="table-text">paid_at / created_at / updated_at</text>
+
+  <!-- payment_record -->
+  <rect x="1530" y="540" width="380" height="280" class="card"/>
+  <rect x="1530" y="540" width="380" height="52" class="head-green card"/>
+  <text x="1555" y="573" class="table-title">payment_record</text>
+  <text x="1555" y="615" class="key">PK id</text>
+  <text x="1555" y="640" class="key">UK payment_no</text>
+  <text x="1555" y="665" class="table-text">bill_no</text>
+  <text x="1555" y="690" class="table-text">amount</text>
+  <text x="1555" y="715" class="table-text">channel</text>
+  <text x="1555" y="740" class="table-text">status</text>
+  <text x="1555" y="765" class="table-text">third_trade_no</text>
+  <text x="1555" y="790" class="table-text">created_at / updated_at</text>
+
+  <!-- charge_item -->
+  <rect x="1530" y="930" width="380" height="300" class="card"/>
+  <rect x="1530" y="930" width="380" height="52" class="head-orange card"/>
+  <text x="1555" y="963" class="table-title">charge_item</text>
+  <text x="1555" y="1005" class="key">PK id</text>
+  <text x="1555" y="1030" class="key">UK item_code</text>
+  <text x="1555" y="1055" class="table-text">item_name</text>
+  <text x="1555" y="1080" class="table-text">category</text>
+  <text x="1555" y="1105" class="table-text">default_amount</text>
+  <text x="1555" y="1130" class="table-text">active</text>
+  <text x="1555" y="1155" class="table-text">target_property_status</text>
+  <text x="1555" y="1180" class="table-text">description</text>
+  <text x="1555" y="1205" class="table-text">created_at / updated_at</text>
+
+  <!-- work_order -->
+  <rect x="520" y="560" width="390" height="360" class="card"/>
+  <rect x="520" y="560" width="390" height="52" class="head-violet card"/>
+  <text x="545" y="593" class="table-title">work_order</text>
+  <text x="545" y="635" class="key">PK id</text>
+  <text x="545" y="660" class="key">UK order_no</text>
+  <text x="545" y="685" class="table-text">property_code</text>
+  <text x="545" y="710" class="table-text">type / title</text>
+  <text x="545" y="735" class="table-text">description</text>
+  <text x="545" y="760" class="table-text">reporter_name / reporter_username</text>
+  <text x="545" y="785" class="table-text">assignee_name / contact_phone</text>
+  <text x="545" y="810" class="table-text">status / priority</text>
+  <text x="545" y="835" class="table-text">accepted_at / completed_at</text>
+  <text x="545" y="860" class="table-text">satisfaction_score / feedback</text>
+  <text x="545" y="885" class="table-text">created_at / updated_at</text>
+
+  <!-- work_order_attachment -->
+  <rect x="1010" y="950" width="380" height="280" class="card"/>
+  <rect x="1010" y="950" width="380" height="52" class="head-blue card"/>
+  <text x="1035" y="983" class="table-title">work_order_attachment</text>
+  <text x="1035" y="1025" class="key">PK id</text>
+  <text x="1035" y="1050" class="table-text">work_order_id</text>
+  <text x="1035" y="1075" class="table-text">file_name</text>
+  <text x="1035" y="1100" class="table-text">file_url</text>
+  <text x="1035" y="1125" class="table-text">uploader_name</text>
+  <text x="1035" y="1150" class="table-text">uploader_role</text>
+  <text x="1035" y="1175" class="table-text">created_at / updated_at</text>
+
+  <!-- work_order_log -->
+  <rect x="70" y="1010" width="360" height="300" class="card"/>
+  <rect x="70" y="1010" width="360" height="52" class="head-violet card"/>
+  <text x="95" y="1043" class="table-title">work_order_log</text>
+  <text x="95" y="1085" class="key">PK id</text>
+  <text x="95" y="1110" class="table-text">work_order_id</text>
+  <text x="95" y="1135" class="table-text">action</text>
+  <text x="95" y="1160" class="table-text">operator_name</text>
+  <text x="95" y="1185" class="table-text">operator_role</text>
+  <text x="95" y="1210" class="table-text">status_before / status_after</text>
+  <text x="95" y="1235" class="table-text">remark</text>
+  <text x="95" y="1260" class="table-text">created_at / updated_at</text>
+
+  <!-- notice -->
+  <rect x="520" y="1030" width="390" height="300" class="card"/>
+  <rect x="520" y="1030" width="390" height="52" class="head-green card"/>
+  <text x="545" y="1063" class="table-title">notice</text>
+  <text x="545" y="1105" class="key">PK id</text>
+  <text x="545" y="1130" class="table-text">title</text>
+  <text x="545" y="1155" class="table-text">content</text>
+  <text x="545" y="1180" class="table-text">publisher_name</text>
+  <text x="545" y="1205" class="table-text">publish_at / expire_at</text>
+  <text x="545" y="1230" class="table-text">pinned / read_count</text>
+  <text x="545" y="1255" class="table-text">target_role / attachment_url</text>
+  <text x="545" y="1280" class="table-text">created_at / updated_at</text>
+
+  <!-- notice_read_record -->
+  <rect x="1010" y="1310" width="380" height="240" class="card"/>
+  <rect x="1010" y="1310" width="380" height="52" class="head-orange card"/>
+  <text x="1035" y="1343" class="table-title">notice_read_record</text>
+  <text x="1035" y="1385" class="key">PK id</text>
+  <text x="1035" y="1410" class="table-text">notice_id</text>
+  <text x="1035" y="1435" class="table-text">username</text>
+  <text x="1035" y="1460" class="table-text">user_role</text>
+  <text x="1035" y="1485" class="table-text">read_at</text>
+  <text x="1035" y="1510" class="table-text">created_at / updated_at</text>
+
+  <!-- inspection_task -->
+  <rect x="1530" y="1240" width="380" height="280" class="card"/>
+  <rect x="1530" y="1240" width="380" height="52" class="head-blue card"/>
+  <text x="1555" y="1273" class="table-title">inspection_task</text>
+  <text x="1555" y="1315" class="key">PK id</text>
+  <text x="1555" y="1340" class="key">UK task_no</text>
+  <text x="1555" y="1365" class="table-text">task_name / device_name</text>
+  <text x="1555" y="1390" class="table-text">location</text>
+  <text x="1555" y="1415" class="table-text">inspector_name</text>
+  <text x="1555" y="1440" class="table-text">status</text>
+  <text x="1555" y="1465" class="table-text">scheduled_at / completed_at</text>
+  <text x="1555" y="1490" class="table-text">result / created_at / updated_at</text>
+
+  <!-- relation property -> resident -->
+  <path d="M910 240 L960 240 L960 235 L1010 235" class="line"/>
+  <text x="915" y="225" class="label">1 对多</text>
+  <path d="M1000 223 L1010 235 L1000 247" class="crow"/>
+  <path d="M990 223 L1010 235 L990 247" class="crow"/>
+
+  <!-- relation property -> bill -->
+  <path d="M910 620 L960 620 L960 650 L1010 650" class="line"/>
+  <text x="915" y="606" class="label">1 对多</text>
+  <path d="M1000 638 L1010 650 L1000 662" class="crow"/>
+  <path d="M990 638 L1010 650 L990 662" class="crow"/>
+
+  <!-- relation property -> work_order -->
+  <path d="M715 460 L715 510 L715 560" class="line"/>
+  <text x="733" y="520" class="label">1 对多</text>
+  <path d="M703 548 L715 560 L727 548" class="crow"/>
+  <path d="M695 548 L715 560 L735 548" class="crow"/>
+
+  <!-- relation bill -> payment_record -->
+  <path d="M1390 665 L1460 665 L1460 680 L1530 680" class="line"/>
+  <text x="1420" y="648" class="label">1 对多</text>
+  <path d="M1520 668 L1530 680 L1520 692" class="crow"/>
+  <path d="M1510 668 L1530 680 L1510 692" class="crow"/>
+
+  <!-- logical relation charge_item -> bill -->
+  <path d="M1530 1030 L1470 1030 L1470 760 L1390 760" class="line-soft"/>
+  <text x="1410" y="780" class="logic">逻辑配置关联</text>
+
+  <!-- relation work_order -> attachment -->
+  <path d="M910 770 L960 770 L960 1080 L1010 1080" class="line"/>
+  <text x="920" y="755" class="label">1 对多</text>
+  <path d="M1000 1068 L1010 1080 L1000 1092" class="crow"/>
+  <path d="M990 1068 L1010 1080 L990 1092" class="crow"/>
+
+  <!-- relation work_order -> log -->
+  <path d="M520 790 L475 790 L475 1140 L430 1140" class="line"/>
+  <text x="365" y="1120" class="label">多</text>
+  <text x="455" y="775" class="label">1</text>
+  <path d="M442 1128 L430 1140 L442 1152" class="crow"/>
+  <path d="M450 1128 L430 1140 L450 1152" class="crow"/>
+
+  <!-- relation notice -> read_record -->
+  <path d="M910 1180 L960 1180 L960 1420 L1010 1420" class="line"/>
+  <text x="920" y="1164" class="label">1 对多</text>
+  <path d="M1000 1408 L1010 1420 L1000 1432" class="crow"/>
+  <path d="M990 1408 L1010 1420 L990 1432" class="crow"/>
+
+  <!-- user logical relation to property -->
+  <path d="M430 330 L470 330 L470 290 L520 290" class="line-soft"/>
+  <text x="180" y="520" class="logic">linked_property_code 与 property_code 逻辑关联</text>
+
+  <!-- user logical relation to notice_read_record -->
+  <path d="M250 490 L250 1430 L1010 1430" class="line-soft"/>
+  <text x="90" y="955" class="logic">username / role 参与公告已读记录</text>
+
+  <!-- inspection note -->
+  <text x="1540" y="1560" class="note">inspection_task 在当前实现中独立存在，未与其他实体建立强外键关系</text>
+  <text x="80" y="1560" class="note">说明：实线表示核心一对多关系，虚线表示当前项目中的逻辑关联或业务配置关联</text>
+</svg>

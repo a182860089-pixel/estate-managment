@@ -1,0 +1,74 @@
+<view class="page-root">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="bill-shell page-shell-with-nav">
+      <view class="summary-card">
+        <image class="summary-photo" src="../../assets/community/hero-background.jpg" mode="aspectFill" />
+        <view class="summary-mask"></view>
+
+        <view class="summary-content">
+          <text class="summary-tag">{{ui.summaryTag}}</text>
+          <text class="summary-title">{{ui.summaryTitlePrefix}} {{unpaidCount}} {{ui.summaryTitleSuffix}}</text>
+          <text class="summary-label">{{ui.summaryAmountLabel}}</text>
+          <text class="summary-amount">{{currencySymbol}}{{unpaidAmountText}}</text>
+          <text class="summary-desc">{{ui.summaryDesc}}</text>
+
+          <view class="summary-action" bindtap="openPaymentRecords">
+            <text class="summary-action-text">{{ui.recordButton}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="panel-card">
+        <view class="section-head">
+          <text class="section-title">{{ui.sectionTitle}}</text>
+          <text class="section-subtitle">{{ui.sectionDesc}}</text>
+        </view>
+
+        <block wx:if="{{bills.length}}">
+          <view class="bill-list">
+            <view wx:for="{{bills}}" wx:key="id" class="bill-card">
+              <view class="bill-head">
+                <view>
+                  <text class="bill-title">{{item.categoryLabel}}</text>
+                  <text class="bill-no">{{item.billNo}}</text>
+                </view>
+                <text class="status-chip {{item.statusClass}}">{{item.statusLabel}}</text>
+              </view>
+
+              <view class="bill-meta">
+                <text class="meta-row">{{ui.payerPrefix}}{{item.payerName}}</text>
+                <text class="meta-row">{{ui.dueDatePrefix}}{{item.dueDateText}}</text>
+              </view>
+
+              <view class="bill-foot">
+                <view>
+                  <text class="amount-label">{{ui.amountLabel}}</text>
+                  <text class="amount-value">{{currencySymbol}}{{item.amountText}}</text>
+                </view>
+
+                <button
+                  wx:if="{{item.canPay}}"
+                  class="pay-button"
+                  size="mini"
+                  loading="{{payingId === item.id}}"
+                  data-id="{{item.id}}"
+                  bindtap="payBill"
+                >
+                  {{ui.payNow}}
+                </button>
+                <view wx:else class="finished-badge">{{ui.finished}}</view>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <view wx:else class="empty-card">
+          <text class="empty-title">{{ui.emptyTitle}}</text>
+          <text class="empty-desc">{{ui.emptyDesc}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <bottom-nav active-key="bills" />
+</view>

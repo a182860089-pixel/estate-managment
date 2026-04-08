@@ -1,0 +1,45 @@
+<scroll-view class="page-scroll" scroll-y>
+  <view class="record-shell">
+    <view class="summary-card">
+      <image class="summary-photo" src="../../assets/community/hero-background.jpg" mode="aspectFill" />
+      <view class="summary-mask"></view>
+
+      <view class="summary-content">
+        <text class="summary-tag">{{ui.summaryTag}}</text>
+        <text class="summary-title">{{ui.summaryTitle}}</text>
+        <text class="summary-label">{{ui.summaryLabel}}</text>
+        <text class="summary-amount">{{currencySymbol}}{{paidAmountText}}</text>
+        <text class="summary-count">{{ui.countLabel}} {{paidCount}}</text>
+      </view>
+    </view>
+
+    <view class="panel-card">
+      <view class="section-head">
+        <text class="section-title">{{ui.sectionTitle}}</text>
+        <text class="section-subtitle">{{ui.sectionDesc}}</text>
+      </view>
+
+      <block wx:if="{{records.length}}">
+        <view class="record-list">
+          <view wx:for="{{records}}" wx:key="id" class="record-item">
+            <view class="record-head">
+              <view>
+                <text class="record-title">{{item.categoryLabel}}</text>
+                <text class="record-no">{{item.paymentNo}}</text>
+              </view>
+              <text class="record-amount">{{currencySymbol}}{{item.amountText}}</text>
+            </view>
+            <text class="record-meta">账单号：{{item.billNo}}</text>
+            <text class="record-meta">支付状态：{{item.statusLabel}}</text>
+            <text class="record-meta">{{ui.channelPrefix}}{{item.paymentChannelLabel}}</text>
+            <text class="record-meta">{{ui.timePrefix}}{{item.createdAtText}}</text>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-card">
+        <text class="empty-title">{{ui.emptyTitle}}</text>
+        <text class="empty-desc">{{ui.emptyDesc}}</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

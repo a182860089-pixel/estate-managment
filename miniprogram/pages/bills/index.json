@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "\u5728\u7ebf\u7f34\u8d39",
+  "usingComponents": {
+    "bottom-nav": "/components/bottom-nav/index"
+  }
+}

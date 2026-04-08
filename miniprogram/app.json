@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/register/index",
+    "pages/work-orders/index",
+    "pages/bills/index",
+    "pages/community/index",
+    "pages/profile/index",
+    "pages/payment-records/index",
+    "pages/notice-detail/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "\u667a\u6167\u793e\u533a",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f6f8fb"
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,84 @@
+<view class="register-page">
+  <view class="register-hero">
+    <image class="register-photo" src="../../assets/community/login-background.jpg" mode="aspectFill" />
+    <view class="register-mask"></view>
+    <view class="register-content">
+      <text class="register-tag">{{ui.title}}</text>
+      <text class="register-title">填写房屋与业主信息后提交审核</text>
+      <text class="register-subtitle">{{ui.subtitle}}</text>
+    </view>
+  </view>
+
+  <view class="register-card">
+    <view class="field">
+      <text class="field-label">{{ui.fieldUsername}}</text>
+      <input class="field-input" placeholder="{{ui.usernamePlaceholder}}" data-field="username" bindinput="handleInput" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">{{ui.fieldPassword}}</text>
+      <input class="field-input" password placeholder="{{ui.passwordPlaceholder}}" data-field="password" bindinput="handleInput" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">{{ui.fieldDisplayName}}</text>
+      <input class="field-input" placeholder="{{ui.displayNamePlaceholder}}" data-field="displayName" bindinput="handleInput" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">{{ui.fieldPhone}}</text>
+      <input class="field-input" type="number" placeholder="{{ui.phonePlaceholder}}" data-field="phone" bindinput="handleInput" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">{{ui.fieldPropertyCode}}</text>
+
+      <picker
+        wx:if="{{propertyOptions.length}}"
+        mode="selector"
+        range="{{propertyOptionLabels}}"
+        value="{{selectedPropertyIndex >= 0 ? selectedPropertyIndex : 0}}"
+        bindchange="handlePropertyChange"
+      >
+        <view class="picker-input {{form.linkedPropertyCode ? 'picker-input-active' : ''}}">
+          <text>{{form.linkedPropertyCode || ui.propertyPickerPlaceholder}}</text>
+          <text class="picker-arrow">></text>
+        </view>
+      </picker>
+
+      <view wx:else class="picker-empty">{{propertyLoading ? '房屋编码加载中...' : ui.noPropertyOptions}}</view>
+
+      <input
+        class="field-input"
+        placeholder="{{ui.propertyCodePlaceholder}}"
+        data-field="linkedPropertyCode"
+        bindinput="handleInput"
+        value="{{form.linkedPropertyCode}}"
+      />
+      <text class="field-tip">{{ui.propertyHint}}</text>
+    </view>
+
+    <view wx:if="{{propertyOptions.length}}" class="property-options-card">
+      <view class="property-options-head">
+        <text class="property-options-title">{{ui.popularTitle}}</text>
+        <text class="property-options-count">共 {{propertyOptions.length}} 套</text>
+      </view>
+      <scroll-view class="property-chip-scroll" scroll-y enhanced show-scrollbar>
+        <view class="property-chip-list">
+          <view
+            wx:for="{{propertyOptions}}"
+            wx:key="propertyCode"
+            class="property-chip {{form.linkedPropertyCode === item.propertyCode ? 'property-chip-active' : ''}}"
+            data-code="{{item.propertyCode}}"
+            bindtap="chooseQuickProperty"
+          >
+            <text class="property-chip-code">{{item.propertyCode}}</text>
+            <text class="property-chip-label">{{item.displayLabel}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <button class="submit-button" loading="{{loading}}" bindtap="submitRegistration">{{ui.submitText}}</button>
+  </view>
+</view>

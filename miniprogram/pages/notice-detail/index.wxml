@@ -1,0 +1,22 @@
+<scroll-view class="page-scroll" scroll-y>
+  <view class="notice-shell">
+    <block wx:if="{{notice}}">
+      <view class="notice-card">
+        <text class="notice-title">{{notice.title}}</text>
+        <view class="notice-meta">
+          <text class="meta-line">{{ui.publisherPrefix}}{{notice.publisherName}}</text>
+          <text class="meta-line">{{ui.publishPrefix}}{{notice.publishAtText}}</text>
+          <text class="meta-line">{{ui.expirePrefix}}{{notice.expireAtText}}</text>
+          <text class="meta-line">阅读量：{{notice.readCount}}</text>
+        </view>
+        <text class="notice-content">{{notice.content}}</text>
+        <text wx:if="{{notice.attachmentUrl}}" class="meta-line">附件：{{notice.attachmentUrl}}</text>
+      </view>
+    </block>
+
+    <view wx:else class="empty-card">
+      <text class="empty-title">{{ui.emptyTitle}}</text>
+      <text class="empty-desc">{{ui.emptyDesc}}</text>
+    </view>
+  </view>
+</scroll-view>

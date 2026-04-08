@@ -1,0 +1,253 @@
+<view class="page-root">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="repair-shell page-shell-with-nav">
+      <view class="summary-card">
+        <image class="summary-photo" src="../../assets/community/hero-background.jpg" mode="aspectFill" />
+        <view class="summary-mask"></view>
+
+        <view class="summary-content">
+          <text class="summary-tag">{{ui.summaryTag}}</text>
+          <text class="summary-title">{{ui.summaryTitlePrefix}} {{activeCount}} {{ui.summaryTitleSuffix}}</text>
+          <text class="summary-desc">{{ui.summaryDesc}}</text>
+
+          <view class="summary-metrics">
+            <view class="summary-metric">
+              <text class="summary-metric-value">{{activeCount}}</text>
+              <text class="summary-metric-label">{{ui.summaryActive}}</text>
+            </view>
+            <view class="summary-metric">
+              <text class="summary-metric-value">{{completedCount}}</text>
+              <text class="summary-metric-label">{{ui.summaryCompleted}}</text>
+            </view>
+            <view class="summary-metric">
+              <text class="summary-metric-value">{{pendingReviewCount}}</text>
+              <text class="summary-metric-label">{{ui.summaryReview}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="panel-card">
+        <view class="section-head">
+          <text class="section-title">{{ui.formTitle}}</text>
+          <text class="section-subtitle">{{ui.formSubtitle}}</text>
+        </view>
+
+        <view class="selector-group">
+          <text class="field-label">{{ui.typeLabel}}</text>
+          <view class="selector-row">
+            <view
+              wx:for="{{typeOptions}}"
+              wx:key="value"
+              class="selector-chip {{form.type === item.value ? 'selector-chip-active' : ''}}"
+              data-value="{{item.value}}"
+              bindtap="onTypeTap"
+            >
+              <text class="selector-badge">{{item.badge}}</text>
+              <text class="selector-text">{{item.label}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="selector-group">
+          <text class="field-label">{{ui.priorityLabel}}</text>
+          <view class="selector-row">
+            <view
+              wx:for="{{priorityOptions}}"
+              wx:key="value"
+              class="selector-chip selector-chip-small {{form.priority === item.value ? 'selector-chip-active' : ''}}"
+              data-value="{{item.value}}"
+              bindtap="onPriorityTap"
+            >
+              <text class="selector-text">{{item.label}}</text>
+            </view>
+          </view>
+        </view>
+
+        <text class="field-label">{{ui.phoneLabel}}</text>
+        <input
+          class="field field-input"
+          placeholder="{{ui.phonePlaceholder}}"
+          value="{{form.contactPhone}}"
+          bindinput="onPhoneInput"
+        />
+        <input
+          class="field field-input"
+          placeholder="{{ui.titlePlaceholder}}"
+          value="{{form.title}}"
+          bindinput="onTitleInput"
+        />
+        <textarea
+          class="field field-textarea"
+          placeholder="{{ui.descriptionPlaceholder}}"
+          value="{{form.description}}"
+          bindinput="onDescriptionInput"
+        />
+
+        <view class="attachment-head">
+          <text class="field-label">{{ui.attachmentLabel}}</text>
+          <button class="minor-button" size="mini" bindtap="chooseAttachments">{{ui.attachmentAction}}</button>
+        </view>
+
+        <view wx:if="{{attachmentFiles.length}}" class="attachment-list">
+          <view wx:for="{{attachmentFiles}}" wx:key="id" class="attachment-item">
+            <view class="attachment-main" data-temp="{{item.tempFilePath}}" bindtap="previewLocalAttachment">
+              <text class="attachment-name">{{item.fileName}}</text>
+              <text class="attachment-meta">{{item.sizeText}}</text>
+            </view>
+            <text class="attachment-remove" data-id="{{item.id}}" bindtap="removeAttachment">{{ui.removeAttachment}}</text>
+          </view>
+        </view>
+        <text class="helper-text">{{ui.attachmentHint}}</text>
+
+        <button class="submit-button" loading="{{submitting}}" bindtap="submitWorkOrder">{{ui.submitLabel}}</button>
+      </view>
+
+      <view class="panel-card">
+        <view class="section-head">
+          <text class="section-title">{{ui.progressTitle}}</text>
+          <text class="section-subtitle">{{ui.progressSubtitle}}</text>
+        </view>
+
+        <block wx:if="{{workOrders.length}}">
+          <view class="order-list">
+            <view wx:for="{{workOrders}}" wx:key="id" class="order-card">
+              <view class="order-topline">
+                <text class="type-chip {{item.typeClass}}">{{item.typeLabel}}</text>
+                <text class="status-chip {{item.statusClass}}">{{item.statusLabel}}</text>
+              </view>
+
+              <text class="order-title">{{item.title}}</text>
+              <text class="order-desc">{{item.description}}</text>
+
+              <view class="order-meta">
+                <text class="meta-line">{{ui.orderNoPrefix}}{{item.orderNo}}</text>
+                <text class="meta-line">{{ui.priorityPrefix}}{{item.priorityLabel}}</text>
+                <text class="meta-line">{{ui.assigneePrefix}}{{item.assigneeName || ui.unassigned}}</text>
+                <text wx:if="{{item.acceptedAt}}" class="meta-line">{{ui.acceptedPrefix}}{{item.acceptedAtText}}</text>
+                <text wx:if="{{item.completedAt}}" class="meta-line">{{ui.completedPrefix}}{{item.completedAtText}}</text>
+                <text wx:if="{{item.feedback}}" class="meta-line">{{ui.feedbackPrefix}}{{item.feedback}}</text>
+                <text wx:if="{{item.satisfactionScore}}" class="meta-line">{{ui.satisfactionPrefix}}{{item.satisfactionLabel}}</text>
+                <text wx:if="{{item.attachmentCount}}" class="meta-line">{{ui.attachmentCountPrefix}}{{item.attachmentCount}}</text>
+              </view>
+
+              <view class="order-actions">
+                <button class="outline-button" size="mini" data-id="{{item.id}}" bindtap="toggleDetail">
+                  {{detailOrderId === item.id ? ui.collapseDetail : ui.viewDetail}}
+                </button>
+                <button
+                  wx:if="{{item.canReview}}"
+                  class="review-button"
+                  size="mini"
+                  data-id="{{item.id}}"
+                  bindtap="openReview"
+                >
+                  {{ui.reviewAction}}
+                </button>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view wx:else class="empty-card">
+          <text class="empty-title">{{ui.emptyTitle}}</text>
+          <text class="empty-desc">{{ui.emptyDesc}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{detailLoading}}" class="panel-card detail-loading-card">
+        <text class="detail-loading-text">{{ui.detailLoading}}</text>
+      </view>
+
+      <view wx:if="{{detail && detail.workOrder}}" class="panel-card detail-card">
+        <view class="section-head">
+          <text class="section-title">{{ui.detailTitle}}</text>
+          <text class="section-subtitle">{{ui.detailSubtitle}}</text>
+        </view>
+
+        <view class="detail-grid">
+          <view class="detail-item">
+            <text class="detail-label">{{ui.detailType}}</text>
+            <text class="detail-value">{{detail.workOrder.typeLabel}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">{{ui.detailStatus}}</text>
+            <text class="detail-value">{{detail.workOrder.statusLabel}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">{{ui.detailPhone}}</text>
+            <text class="detail-value">{{detail.workOrder.contactPhone}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">{{ui.detailReporter}}</text>
+            <text class="detail-value">{{detail.workOrder.reporterName}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{detail.attachments.length}}" class="detail-block">
+          <text class="detail-block-title">{{ui.attachmentBlockTitle}}</text>
+          <view class="detail-attachment-list">
+            <view
+              wx:for="{{detail.attachments}}"
+              wx:key="key"
+              class="detail-attachment-item"
+              data-url="{{item.fileUrl}}"
+              bindtap="copyAttachmentUrl"
+            >
+              <text class="detail-attachment-name">{{item.fileName}}</text>
+              <text class="detail-attachment-meta">{{item.uploaderRoleLabel}} · {{item.uploaderName}}</text>
+              <text class="detail-attachment-time">{{item.createdAtText}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{detail.logs.length}}" class="detail-block">
+          <text class="detail-block-title">{{ui.logBlockTitle}}</text>
+          <view class="log-list">
+            <view wx:for="{{detail.logs}}" wx:key="key" class="log-item">
+              <view class="log-dot"></view>
+              <view class="log-body">
+                <view class="log-head">
+                  <text class="log-title">{{item.actionLabel}}</text>
+                  <text class="log-time">{{item.createdAtText}}</text>
+                </view>
+                <text class="log-subtitle">{{item.operatorRoleLabel}} · {{item.operatorName}}</text>
+                <text wx:if="{{item.transitionText}}" class="log-transition">{{item.transitionText}}</text>
+                <text class="log-remark">{{item.remarkText}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{detail.workOrder.canReview}}" class="detail-block review-panel">
+          <text class="detail-block-title">{{ui.reviewPanelTitle}}</text>
+          <text class="section-subtitle">{{ui.reviewPanelDesc}}</text>
+
+          <view class="score-row">
+            <view
+              wx:for="{{reviewScoreOptions}}"
+              wx:key="score"
+              class="score-chip {{reviewForm.score === item.score ? 'score-chip-active' : ''}}"
+              data-score="{{item.score}}"
+              bindtap="selectReviewScore"
+            >
+              <text class="score-label">{{item.label}}</text>
+            </view>
+          </view>
+
+          <textarea
+            class="field field-textarea review-textarea"
+            placeholder="{{ui.reviewPlaceholder}}"
+            value="{{reviewForm.feedback}}"
+            bindinput="onReviewFeedbackInput"
+          />
+
+          <button class="submit-button" loading="{{reviewSubmitting}}" bindtap="submitReview">
+            {{ui.submitReview}}
+          </button>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <bottom-nav active-key="repair" />
+</view>

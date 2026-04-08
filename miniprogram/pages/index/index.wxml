@@ -1,0 +1,195 @@
+<view class="page-root">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="home-shell {{hasLogin ? 'home-shell-auth page-shell-with-nav' : ''}}">
+      <block wx:if="{{!hasLogin}}">
+        <view class="login-hero">
+          <image class="login-hero-photo" src="../../assets/community/login-background.jpg" mode="aspectFill" />
+          <view class="login-hero-mask"></view>
+          <view class="login-hero-glow login-hero-glow-left"></view>
+          <view class="login-hero-glow login-hero-glow-right"></view>
+
+          <view class="login-hero-content">
+            <view class="hero-brand-row">
+              <view class="brand-badge">
+                <text class="brand-glyph">{{ui.brandGlyph}}</text>
+              </view>
+              <view class="hero-brand-copy">
+                <text class="hero-tag">{{ui.heroTag}}</text>
+                <text class="hero-community">{{ui.heroCommunity}}</text>
+              </view>
+            </view>
+
+            <text class="login-title">{{ui.loginTitle}}</text>
+            <text class="login-subtitle">{{ui.loginSubtitle}}</text>
+          </view>
+        </view>
+
+        <view class="login-card">
+          <text class="login-card-eyebrow">{{ui.loginCardEyebrow}}</text>
+          <text class="login-card-title">{{ui.loginCardTitle}}</text>
+          <text class="login-card-desc">{{ui.loginCardDesc}}</text>
+
+          <view class="login-form">
+            <view class="login-field">
+              <text class="login-field-label">{{ui.usernameLabel}}</text>
+              <input
+                class="login-input"
+                value="{{loginForm.username}}"
+                data-field="username"
+                bindinput="handleLoginInput"
+                placeholder="{{ui.usernamePlaceholder}}"
+              />
+            </view>
+            <view class="login-field">
+              <text class="login-field-label">{{ui.passwordLabel}}</text>
+              <input
+                class="login-input"
+                password
+                value="{{loginForm.password}}"
+                data-field="password"
+                bindinput="handleLoginInput"
+                placeholder="{{ui.passwordPlaceholder}}"
+              />
+            </view>
+          </view>
+
+          <view class="service-preview">
+            <view wx:for="{{quickServices}}" wx:key="key" class="preview-item">
+              <view class="preview-badge">{{item.badge}}</view>
+              <text class="preview-title">{{item.title}}</text>
+            </view>
+          </view>
+
+          <button class="primary-button" loading="{{loading}}" bindtap="loginDemoOwner">
+            {{ui.loginButton}}
+          </button>
+          <button class="secondary-button" bindtap="fillDemoAccount">
+            {{ui.demoButton}}
+          </button>
+          <button class="secondary-button" bindtap="openRegisterPage">
+            {{ui.registerButton}}
+          </button>
+          <text class="login-hint">{{ui.loginHint}}</text>
+          <text class="login-hint">{{ui.registerHint}}</text>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view class="hero-card">
+          <image class="hero-card-photo" src="../../assets/community/hero-background.jpg" mode="aspectFill" />
+          <view class="hero-card-mask"></view>
+
+          <view class="hero-card-content">
+            <view class="hero-top">
+              <view class="hero-brand">
+                <view class="brand-badge brand-badge-small">
+                  <text class="brand-glyph brand-glyph-small">{{ui.brandGlyph}}</text>
+                </view>
+                <view>
+                  <text class="community-name">{{ui.communityName}}</text>
+                  <text class="property-summary">{{propertySummary}}</text>
+                </view>
+              </view>
+              <button class="ghost-button" bindtap="logout">{{ui.logout}}</button>
+            </view>
+
+            <text class="owner-name">{{property.ownerName}}{{ui.welcomeSuffix}}</text>
+            <text class="hero-desc">{{ui.heroDesc}}</text>
+
+            <view class="overview-grid">
+              <view wx:for="{{overviewCards}}" wx:key="key" class="overview-item">
+                <view class="overview-badge">{{item.badge}}</view>
+                <text class="overview-value">{{item.value}}</text>
+                <text class="overview-label">{{item.label}}</text>
+                <text class="overview-hint">{{item.hint}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="panel-card">
+          <view class="section-head">
+            <text class="section-title">{{ui.sectionService}}</text>
+            <text class="section-subtitle">{{ui.sectionServiceDesc}}</text>
+          </view>
+
+          <view class="service-grid">
+            <view
+              wx:for="{{quickServices}}"
+              wx:key="key"
+              class="service-item"
+              data-key="{{item.key}}"
+              bindtap="handleServiceTap"
+            >
+              <view class="service-badge">{{item.badge}}</view>
+              <text class="service-title">{{item.title}}</text>
+              <text class="service-desc">{{item.desc}}</text>
+              <text class="service-meta">{{item.meta}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="panel-card">
+          <view class="section-head">
+            <text class="section-title">{{ui.sectionNotice}}</text>
+            <text class="section-subtitle">{{ui.sectionNoticeDesc}}</text>
+          </view>
+
+          <block wx:if="{{latestNotices.length}}">
+            <view class="notice-list">
+              <view
+                wx:for="{{latestNotices}}"
+                wx:key="id"
+                class="notice-item"
+                data-index="{{index}}"
+                bindtap="openNoticeDetail"
+              >
+                <view class="notice-head">
+                  <text class="notice-title">{{item.title}}</text>
+                  <text wx:if="{{item.pinnedLabel}}" class="notice-tag">{{item.pinnedLabel}}</text>
+                </view>
+                <text class="notice-content">{{item.excerpt}}</text>
+                <view class="notice-foot">
+                  <text class="notice-time">{{item.publishAtText}}</text>
+                  <text class="notice-link">{{ui.noticeMore}}</text>
+                </view>
+              </view>
+            </view>
+          </block>
+
+          <view wx:else class="empty-card">
+            <text class="empty-title">{{ui.noNoticeTitle}}</text>
+            <text class="empty-desc">{{ui.noNoticeDesc}}</text>
+          </view>
+        </view>
+
+        <view class="panel-card">
+          <view class="section-head">
+            <text class="section-title">{{ui.sectionRepair}}</text>
+            <text class="section-subtitle">{{ui.sectionRepairDesc}}</text>
+          </view>
+
+          <block wx:if="{{recentWorkOrders.length}}">
+            <view class="order-list">
+              <view wx:for="{{recentWorkOrders}}" wx:key="id" class="order-item">
+                <view class="order-head">
+                  <text class="order-title">{{item.title}}</text>
+                  <text class="order-status {{item.statusClass}}">{{item.statusLabel}}</text>
+                </view>
+                <text class="order-desc">{{item.description}}</text>
+                <text class="order-time">{{item.createdAtText}}</text>
+              </view>
+            </view>
+          </block>
+
+          <view wx:else class="empty-card">
+            <text class="empty-title">{{ui.noWorkOrderTitle}}</text>
+            <text class="empty-desc">{{ui.noWorkOrderDesc}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <bottom-nav wx:if="{{hasLogin}}" active-key="home" />
+</view>

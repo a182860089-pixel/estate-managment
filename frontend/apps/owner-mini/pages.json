@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "智慧社区"
+      }
+    },
+    {
+      "path": "pages/bill/index",
+      "style": {
+        "navigationBarTitleText": "我的账单"
+      }
+    },
+    {
+      "path": "pages/work-order/index",
+      "style": {
+        "navigationBarTitleText": "报事报修"
+      }
+    }
+  ]
+}

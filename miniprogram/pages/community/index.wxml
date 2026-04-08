@@ -1,0 +1,136 @@
+<view class="page-root">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="community-shell page-shell-with-nav">
+      <view class="hero-card">
+        <image class="hero-photo" src="../../assets/community/hero-background.jpg" mode="aspectFill" />
+        <view class="hero-mask"></view>
+
+        <view class="hero-content">
+          <text class="hero-tag">{{ui.pageTag}}</text>
+          <text class="hero-title">{{ui.pageTitle}}</text>
+          <text class="hero-desc">{{ui.pageDesc}}</text>
+          <text class="hero-caption">{{ui.pageCaption}}</text>
+
+          <view class="hero-stats">
+            <view wx:for="{{heroHighlights}}" wx:key="title" class="hero-stat">
+              <text class="stat-value">{{item.title}}</text>
+              <text class="stat-label">{{item.value}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="panel-card">
+        <view class="section-head">
+          <text class="section-title">{{ui.detailTitle}}</text>
+          <text class="section-subtitle">{{ui.detailDesc}}</text>
+        </view>
+
+        <view class="detail-grid">
+          <view class="detail-item">
+            <text class="detail-label">{{ui.propertyCode}}</text>
+            <text class="detail-value">{{property.propertyCode}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">{{ui.propertyArea}}</text>
+            <text class="detail-value">{{property.area}} {{ui.areaUnit}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">{{ui.ownerName}}</text>
+            <text class="detail-value">{{property.ownerName}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">{{ui.ownerPhone}}</text>
+            <text class="detail-value">{{property.ownerPhone || ui.noPhone}}</text>
+          </view>
+        </view>
+
+        <view class="parking-card">
+          <text class="parking-title">{{ui.parkingTitle}}</text>
+
+          <view class="parking-grid">
+            <view class="parking-item">
+              <text class="parking-label">{{ui.parkingNo}}</text>
+              <text class="parking-value">{{parkingInfo.spotNo}}</text>
+            </view>
+            <view class="parking-item">
+              <text class="parking-label">{{ui.parkingArea}}</text>
+              <text class="parking-value">{{parkingInfo.area}}</text>
+            </view>
+          </view>
+
+          <text class="parking-location">{{ui.parkingLocation}}: {{parkingInfo.location}}</text>
+          <text class="parking-hint">{{ui.parkingHint}}</text>
+        </view>
+
+        <view class="address-card">
+          <text class="address-main">{{property.buildingName}} {{property.unitNo}} {{property.roomNo}}</text>
+          <text class="address-sub">{{currencySymbol}}{{unpaidAmountText}} {{ui.addressHint}}</text>
+
+          <view class="address-metrics">
+            <view class="address-metric">
+              <text class="address-metric-value">{{unpaidBillCount}}</text>
+              <text class="address-metric-label">{{ui.unpaidBills}}</text>
+            </view>
+            <view class="address-metric">
+              <text class="address-metric-value">{{activeCount}}</text>
+              <text class="address-metric-label">{{ui.activeOrders}}</text>
+            </view>
+            <view class="address-metric">
+              <text class="address-metric-value">{{currencySymbol}}{{unpaidAmountText}}</text>
+              <text class="address-metric-label">{{ui.unpaidAmount}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="action-row">
+          <button class="secondary-button" bindtap="goRepairs">{{ui.actionRepair}}</button>
+          <button class="primary-button" bindtap="goBills">{{ui.actionBills}}</button>
+        </view>
+      </view>
+
+      <view class="panel-card">
+        <view class="section-head">
+          <text class="section-title">{{ui.noticeTitle}}</text>
+          <text class="section-subtitle">{{ui.noticeDesc}}</text>
+        </view>
+
+        <block wx:if="{{latestNotices.length}}">
+          <view class="notice-list">
+            <view
+              wx:for="{{latestNotices}}"
+              wx:key="id"
+              class="notice-item"
+              data-index="{{index}}"
+              bindtap="openNoticeDetail"
+            >
+              <text class="notice-title">{{item.title}}</text>
+              <text class="notice-content">{{item.excerpt}}</text>
+              <text class="notice-time">{{item.publishAtText}}</text>
+            </view>
+          </view>
+        </block>
+        <view wx:else class="empty-card">
+          <text class="empty-title">{{ui.emptyNoticeTitle}}</text>
+          <text class="empty-desc">{{ui.emptyNoticeDesc}}</text>
+        </view>
+      </view>
+
+      <view class="panel-card">
+        <view class="section-head">
+          <text class="section-title">{{ui.serviceTitle}}</text>
+          <text class="section-subtitle">{{ui.serviceDesc}}</text>
+        </view>
+
+        <view class="service-list">
+          <view wx:for="{{serviceRows}}" wx:key="title" class="service-item">
+            <text class="service-title">{{item.title}}</text>
+            <text class="service-value">{{item.value}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <bottom-nav active-key="community" />
+</view>

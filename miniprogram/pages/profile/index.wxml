@@ -1,0 +1,54 @@
+<view class="page-root">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="profile-shell page-shell-with-nav">
+      <view class="hero-card">
+        <image class="hero-photo" src="../../assets/community/hero-background.jpg" mode="aspectFill" />
+        <view class="hero-mask"></view>
+
+        <view class="hero-content">
+          <text class="hero-tag">{{ui.heroTag}}</text>
+          <view class="profile-head">
+            <view class="avatar">{{avatarText}}</view>
+            <view>
+              <text class="hero-title">{{ownerName}}</text>
+              <text class="hero-address">{{propertySummary}}</text>
+            </view>
+          </view>
+          <text class="hero-desc">{{ui.heroDesc}}</text>
+
+          <view class="stats-grid">
+            <view wx:for="{{stats}}" wx:key="key" class="stat-item">
+              <text class="stat-value">{{item.value}}</text>
+              <text class="stat-label">{{item.label}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="panel-card">
+        <view class="section-head">
+          <text class="section-title">{{ui.sectionTitle}}</text>
+          <text class="section-subtitle">{{ui.sectionDesc}}</text>
+        </view>
+
+        <view class="menu-list">
+          <view
+            wx:for="{{menus}}"
+            wx:key="key"
+            class="menu-item"
+            data-key="{{item.key}}"
+            bindtap="handleMenuTap"
+          >
+            <text class="menu-title">{{item.title}}</text>
+            <view class="menu-tail">
+              <text wx:if="{{item.value}}" class="menu-value">{{item.value}}</text>
+              <text class="menu-arrow">></text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <bottom-nav active-key="profile" />
+</view>

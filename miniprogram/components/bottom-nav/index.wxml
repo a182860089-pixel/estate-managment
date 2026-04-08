@@ -1,0 +1,19 @@
+<view class="bottom-nav-shell">
+  <view class="bottom-nav">
+    <view
+      wx:for="{{items}}"
+      wx:key="key"
+      class="nav-item {{item.active ? 'nav-item-active' : ''}} {{item.center ? 'nav-item-center' : ''}}"
+      data-key="{{item.key}}"
+      data-path="{{item.path}}"
+      bindtap="handleTap"
+    >
+      <view class="nav-icon-shell {{item.center ? 'nav-icon-shell-center' : ''}} {{item.active ? 'nav-icon-shell-active' : ''}}">
+        <text class="nav-icon-glyph {{item.center ? 'nav-icon-glyph-center' : ''}} {{item.active ? 'nav-icon-glyph-active' : ''}}">
+          {{item.glyph}}
+        </text>
+      </view>
+      <text class="nav-label {{item.active ? 'nav-label-active' : ''}}">{{item.label}}</text>
+    </view>
+  </view>
+</view>
